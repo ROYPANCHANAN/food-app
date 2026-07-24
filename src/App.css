@@ -1,38 +1,484 @@
+/* ====== Premium FoodieAI - Full Theme ====== */
+
+/* === Reset & Base === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: #0f172a;
 }
 
-.App-link {
-  color: #61dafb;
+/* === Typography === */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* === Smooth Scrolling === */
+html {
+  scroll-behavior: smooth;
+}
+
+/* === Custom Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+}
+
+/* === Animations === */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(-10px); }
+  75% { transform: translateY(-30px) translateX(5px); }
+}
+
+@keyframes typing {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(249, 115, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.typing-dot {
+  display: inline-block;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+/* === Glassmorphism Base === */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* === Card Glass Effect === */
+.card-glass {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.card-glass:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(249, 115, 22, 0.2) !important;
+}
+
+/* === Gradient Text === */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-orange {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === Gradient Backgrounds === */
+.gradient-primary {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* === Buttons === */
+.btn-gradient {
+  background: linear-gradient(135deg, #f97316, #ef4444) !important;
+  border: none !important;
+  color: #fff !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(249, 115, 22, 0.3) !important;
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+.btn-outline-glass {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.btn-outline-glass:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #fff !important;
+}
+
+/* === Form Controls === */
+.form-control-glass {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+
+.form-control-glass:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(249, 115, 22, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1) !important;
+}
+
+.form-control-glass::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* === Badges === */
+.badge-gradient {
+  background: linear-gradient(135deg, #f97316, #ef4444) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.badge-green {
+  background: rgba(22, 163, 74, 0.15) !important;
+  color: #16a34a !important;
+  border: 1px solid rgba(22, 163, 74, 0.3) !important;
+}
+
+/* === Nav Link Active === */
+.nav-link.active {
+  color: #f97316 !important;
+}
+
+/* === Spinner === */
+.spinner-orange {
+  color: #f97316 !important;
+}
+
+/* === Progress Bar === */
+.progress-gradient .progress-bar {
+  background: linear-gradient(90deg, #f97316, #ef4444) !important;
+}
+
+/* === Modal === */
+.modal-content {
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+}
+
+.modal-backdrop.show {
+  opacity: 0.7 !important;
+  background: #0f172a !important;
+}
+
+/* === Offcanvas === */
+.offcanvas {
+  background: #0f172a !important;
+  color: #fff !important;
+}
+
+/* === Carousel === */
+.carousel-indicators button {
+  background: #f97316 !important;
+  width: 30px !important;
+  height: 4px !important;
+  border-radius: 2px !important;
+}
+
+/* === Dropdown === */
+.dropdown-menu {
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+}
+
+.dropdown-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.dropdown-item:hover {
+  background: rgba(249, 115, 22, 0.1) !important;
+  color: #f97316 !important;
+}
+
+/* === List Group === */
+.list-group-item {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* === Alert === */
+.alert-glass {
+  background: rgba(249, 115, 22, 0.1) !important;
+  border: 1px solid rgba(249, 115, 22, 0.2) !important;
+  color: #f97316 !important;
+  border-radius: 12px !important;
+}
+
+/* === Skeleton Loading === */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 936px 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* === Fade In Animations === */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+.fade-in-up:nth-child(5) { animation-delay: 0.5s; }
+.fade-in-up:nth-child(6) { animation-delay: 0.6s; }
+
+/* === Mobile-First Responsive === */
+@media (max-width: 768px) {
+  .display-3 {
+    font-size: 2.5rem !important;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .fs-5 {
+    font-size: 1rem !important;
   }
+
+  h4 {
+    font-size: 1.2rem !important;
+  }
+
+  h5 {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* === Focus Styles === */
+.form-control:focus {
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1) !important;
+  border-color: rgba(249, 115, 22, 0.4) !important;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* === Interactive Elements === */
+button, .nav-link, .card, a, [role="button"] {
+  cursor: pointer;
+}
+
+.card {
+  cursor: default;
+}
+
+.card[onClick], .card.clickable {
+  cursor: pointer;
+}
+
+/* === Selection === */
+::selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fff;
+}
+
+/* === Price Tag === */
+.price-tag {
+  color: #f97316;
+  font-weight: 700;
+}
+
+/* === Status Dot === */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.online {
+  background: #16a34a;
+}
+
+.status-dot.offline {
+  background: #ef4444;
+}
+
+/* === Custom Shadow === */
+.shadow-premium {
+  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.1);
+}
+
+.shadow-premium-lg {
+  box-shadow: 0 16px 48px rgba(249, 115, 22, 0.15);
+}
+
+/* === Image Hover Zoom === */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+
+.img-zoom:hover img {
+  transform: scale(1.1);
+}
+
+/* === Category Card === */
+.category-card {
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* === Restaurant Card === */
+.restaurant-card {
+  transition: all 0.3s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* === Food Card === */
+.food-card {
+  transition: all 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* === Print Styles === */
+@media print {
+  .navbar, .btn, footer, .fixed-bottom {
+    display: none !important;
+  }
+}
+
+/* === Bottom Navigation Specific === */
+.fixed-bottom {
+  z-index: 1030 !important;
+}
+
+/* === Rainbow Border Animation === */
+@keyframes rainbowBorder {
+  0% { border-color: #f97316; }
+  25% { border-color: #ef4444; }
+  50% { border-color: #16a34a; }
+  75% { border-color: #f97316; }
+  100% { border-color: #ef4444; }
+}
+
+.border-animate {
+  animation: rainbowBorder 3s linear infinite;
+}
+
+/* === Glow Effect === */
+.glow {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.15);
+}
+
+.glow:hover {
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.25);
+}
+
+/* === Card Border Hover === */
+.card-hover-border {
+  transition: border-color 0.3s ease;
+}
+
+.card-hover-border:hover {
+  border-color: rgba(249, 115, 22, 0.3) !important;
+}
+
+/* === Hide scrollbar for categories slider === */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
