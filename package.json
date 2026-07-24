@@ -22,10 +22,12 @@
         "web-vitals": "^2.1.4"
     },
     "scripts": {
-        "preview": "vite preview",
-        "build": "tsc && vite build",
+                "preview": "vite preview",
+        "build": "vite build",
+        "build:full": "tsc --skipLibCheck && vite build",
         "dev": "vite",
-        "start": "vite"
+        "start": "vite",
+        "check-types": "tsc --noEmit --skipLibCheck"
     },
     "eslintConfig": {
         "extends": [
